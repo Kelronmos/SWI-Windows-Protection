@@ -13,6 +13,7 @@ import {
   Layers,
   Link2,
   Lock,
+  Monitor,
   Package,
   RotateCcw,
   Scale,
@@ -43,6 +44,7 @@ interface NavItem {
 const USER_ITEMS: NavItem[] = [
   { id: 'home', label: 'Home', Icon: Home },
   { id: 'agent', label: 'Device Agent', Icon: Link2 },
+  { id: 'windows_workspace', label: 'Windows Workspace', Icon: Monitor },
   { id: 'assistants_integrations', label: 'JOE & ALITA', Icon: UserCheck },
   { id: 's9_evidence', label: 'S9 Security Maze', Icon: Shield },
   { id: 'mathematician', label: 'Mathematician', Icon: Calculator },
@@ -80,6 +82,7 @@ const ADVANCED_GROUPS: Array<{ title: string; items: NavItem[] }> = [
     items: [
       { id: 'evidence', label: 'Evidence Ledger', Icon: FileSearch },
       { id: 'agent', label: 'Device Agent (Live)', Icon: Link2 },
+      { id: 'windows_workspace', label: 'Windows Workspace', Icon: Monitor },
       { id: 'assistants_integrations', label: 'JOE, ALITA & Integrations', Icon: UserCheck },
       { id: 's9_evidence', label: 'S9 & Evidence Layer', Icon: Shield },
       { id: 'mathematician', label: 'Mathematician Account', Icon: Calculator },
@@ -98,6 +101,7 @@ const ADVANCED_GROUPS: Array<{ title: string; items: NavItem[] }> = [
 const AUDIT_ITEMS: NavItem[] = [
   { id: 'evidence', label: 'Evidence Ledger', Icon: FileSearch },
   { id: 'agent', label: 'Device Agent (Live)', Icon: Link2 },
+  { id: 'windows_workspace', label: 'Windows Workspace', Icon: Monitor },
   { id: 'assistants_integrations', label: 'JOE, ALITA & Integrations', Icon: UserCheck },
   { id: 's9_evidence', label: 'S9 & Evidence Layer', Icon: Shield },
   { id: 'mathematician', label: 'Mathematician Account', Icon: Calculator },
@@ -117,6 +121,7 @@ const AUDIT_ITEMS: NavItem[] = [
 const ADMIN_ITEMS: NavItem[] = [
   { id: 'shared_intel', label: 'Shared Intelligence', Icon: Globe },
   { id: 'agent', label: 'Device Agent (Live)', Icon: Link2 },
+  { id: 'windows_workspace', label: 'Windows Workspace', Icon: Monitor },
   { id: 'assistants_integrations', label: 'JOE, ALITA & Integrations', Icon: UserCheck },
   { id: 's9_evidence', label: 'S9 & Evidence Layer', Icon: Shield },
   { id: 'mathematician', label: 'Mathematician Account', Icon: Calculator },

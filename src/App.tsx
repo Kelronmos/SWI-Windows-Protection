@@ -31,12 +31,14 @@ import { SwiReportEngineView } from '@/src/components/SwiReportEngineView';
 import { TestingView } from '@/src/components/TestingView';
 import { UserHomeView } from '@/src/components/UserHomeView';
 import { VulnerabilityView } from '@/src/components/VulnerabilityView';
+import { WindowsWorkspaceView } from '@/src/components/WindowsWorkspaceView';
 import { POLICY_REGISTRY } from '@/src/data/policies';
 import { useSwiStore } from '@/src/store/useSwiStore';
 import type {
   AgentConnectionState,
   AgentHealthResponse,
   NavSectionId,
+  NotificationItem,
   RecoverySnapshot,
   RepairOperationDef,
   SecurityFinding,
@@ -62,6 +64,7 @@ const SECTION_TITLES: Record<NavSectionId, string> = {
   shared_intel: 'Shared Intelligence',
   domains: 'Multi-Domain Workspaces',
   agent: 'Device Agent (Live)',
+  windows_workspace: 'Windows Workspace',
   drive_archives: 'Drive Archives',
   assistants_integrations: 'JOE, ALITA & Integrations',
   s9_evidence: 'S9 & Evidence Layer',
@@ -86,6 +89,7 @@ export default function App() {
   const [agentState, setAgentState] = useState<AgentConnectionState>('DISCONNECTED');
   const [agentHealth, setAgentHealth] = useState<AgentHealthResponse | null>(null);
   const [liveRecordCount, setLiveRecordCount] = useState(0);
+  const [selectedNotice, setSelectedNotice] = useState<NotificationItem | null>(null);
 
   const uxMode = store.state.settings.uxMode;
   const unreadCount = store.state.notifications.filter((n) => !n.read).length;
@@ -232,13 +236,35 @@ export default function App() {
                       <div className="px-4 py-4 text-xs text-slate-500">No notifications yet.</div>
                     ) : (
                       store.state.notifications.map((n) => (
-                        <div key={n.id} className="px-4 py-3 text-xs">
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => {
+                            setSelectedNotice(n);
+                            setNotifOpen(false);
+                            setActiveSection('reports');
+                          }}
+                          className="block w-full px-4 py-3 text-left text-xs transition-colors hover:bg-slate-50 dark:hover:bg-slate-800/70"
+                        >
                           <div className="font-semibold text-slate-900 dark:text-slate-100">{n.title}</div>
                           <p className="mt-0.5 text-slate-600 dark:text-slate-400">{n.message}</p>
-                        </div>
+                          <div className="mt-1 font-mono text-[10px] font-semibold text-[#0F4C81] dark:text-sky-400">
+                            Open notice report →
+                          </div>
+                        </button>
                       ))
                     )}
                   </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotifOpen(false);
+                      setActiveSection('reports');
+                    }}
+                    className="block w-full border-t border-slate-200 bg-slate-50 px-4 py-2 text-center text-[11px] font-semibold text-[#0F4C81] hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950 dark:text-sky-400 dark:hover:bg-slate-800"
+                  >
+                    Open Reports Centre
+                  </button>
                 </div>
               )}
             </div>
@@ -392,6 +418,8 @@ export default function App() {
               onMarkPresetUsed={store.markExportPresetUsed}
               onReviewRepair={openRepairForFinding}
               onLogExport={store.logExportEvent}
+              selectedNotice={selectedNotice}
+              onDismissNotice={() => setSelectedNotice(null)}
             />
           )}
 
@@ -446,6 +474,19 @@ export default function App() {
                     dataTransmission: report.data_transmission,
                   },
                 });
+              }}
+            />
+          )}
+
+          {activeSection === 'windows_workspace' && (
+            <WindowsWorkspaceView
+              agentState={agentState}
+              agentHealth={agentHealth}
+              evidence={store.state.evidence}
+              onOpenAgentPairing={() => setActiveSection('agent')}
+              onDisconnectAgent={() => {
+                setAgentState('DISCONNECTED');
+                setAgentHealth(null);
               }}
             />
           )}

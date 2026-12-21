@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture — SWI Governance Portal</title>
+    <meta name="description" content="SWI layered governance architecture keeping Microsoft Windows as the operating-system authority." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <h1>SWI Architecture &amp; Authority Boundaries</h1>
+          <p class="subtitle">Windows remains the operating-system authority</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html">Portal</a>
+          <a href="./about.html" aria-current="page">Architecture</a>
+          <a href="./privacy.html">Privacy &amp; Safety</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Layered Separation</h2>
+        <ul>
+          <li><strong>Public Web Portal (<code>public_html/</code>):</strong> Transparent status &amp; boundary notice only. Zero credentials, zero device repair execution, zero private records.</li>
+          <li><strong>JOE (Human Authority Assistant):</strong> Dedicated MySQL database above webroot. Explains policy and risks; cannot authorize or execute changes autonomously.</li>
+          <li><strong>ALITA (Device Integrity Assistant):</strong> Separate MySQL database above webroot. Tracks detections separately from cryptographic binding and verifies integrity hashes.</li>
+          <li><strong>Microsoft Windows:</strong> Remains the operating-system authority. SWI never patches, replaces, or takes control of the Windows NT kernel.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Detected vs. Cryptographically Bound</h2>
+        <p>
+          Any device visiting this site or running the optional read-only PowerShell snapshot script is strictly classified as <code>DETECTED_ONLY</code>.
+          Automated repairs stay disabled until cryptographic device binding, replay protection, and explicit human authorization are implemented and tested.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">Independent free prototype · Not affiliated with or approved by Microsoft.</div>
+    </footer>
+  </body>
+</html>

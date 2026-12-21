@@ -22,6 +22,7 @@ export interface BuiltHostingerPackage {
 }
 
 export const HOSTINGER_PACKAGE_FILENAME = 'swi-hostinger-starter-v1.0.0.zip';
+export const HOSTINGER_PUBLIC_HTML_FILENAME = 'swi-hostinger-public_html-v1.0.0.zip';
 export const HOSTINGER_PACKAGE_VERSION = '1.0.0';
 
 const ROOT_README = `# SWI Hostinger Starter Package (v${HOSTINGER_PACKAGE_VERSION})
@@ -48,6 +49,12 @@ swi-hostinger-starter-v1.0.0/
 ├── public_html/                      # Upload CONTENTS into Hostinger public_html/
 │   ├── .htaccess
 │   ├── index.html
+│   ├── about.html
+│   ├── privacy.html
+│   ├── 404.html
+│   ├── styles.css
+│   ├── app.js
+│   ├── robots.txt
 │   └── api/
 │       ├── status.php
 │       ├── device-check.php
@@ -97,12 +104,14 @@ ServerSignature Off
 </FilesMatch>
 
 # Security Headers
+ErrorDocument 404 /404.html
+
 <IfModule mod_headers.c>
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "DENY"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), usb=()"
-  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
   # Enable HSTS only after confirming HTTPS works across your entire domain:
   # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 </IfModule>
@@ -122,110 +131,507 @@ const PUBLIC_INDEX_HTML = `<!doctype html>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>SWI Governance Portal — Public Entry Point</title>
     <meta name="description" content="Independent SWI public entry point. Device detection is not cryptographic device binding. Child protection and police ingestion are disabled." />
-    <style>
-      :root { color-scheme: light; }
-      * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        background: #f8fafc;
-        color: #0f172a;
-        line-height: 1.55;
-      }
-      header {
-        background: #0f4c81;
-        color: #fff;
-        padding: 1.5rem 1.25rem;
-      }
-      main {
-        max-width: 920px;
-        margin: 1.5rem auto;
-        padding: 0 1.25rem 3rem;
-      }
-      .card {
-        background: #fff;
-        border: 1px solid #e2e8f0;
-        border-radius: 8px;
-        padding: 1.25rem;
-        margin-bottom: 1rem;
-      }
-      .grid {
-        display: grid;
-        gap: 1rem;
-        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      }
-      .badge {
-        display: inline-block;
-        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-        font-size: 0.72rem;
-        font-weight: 700;
-        padding: 0.2rem 0.5rem;
-        border-radius: 4px;
-        border: 1px solid #cbd5e1;
-        background: #f1f5f9;
-        color: #334155;
-      }
-      .badge-warn { border-color: #fcd34d; background: #fffbeb; color: #78350f; }
-      .badge-lock { border-color: #fca5a5; background: #fef2f2; color: #7f1d1d; }
-      h1 { margin: 0; font-size: 1.35rem; }
-      h2 { margin: 0 0 0.5rem; font-size: 1rem; }
-      p { margin: 0.4rem 0; font-size: 0.9rem; color: #334155; }
-      header p { color: #dbeafe; margin-top: 0.35rem; font-size: 0.85rem; }
-      code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
-      footer { max-width: 920px; margin: 0 auto 2rem; padding: 0 1.25rem; font-size: 0.78rem; color: #64748b; }
-    </style>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
   </head>
   <body>
-    <header>
-      <h1>Structured Workflow Intelligence (SWI) — Public Portal</h1>
-      <p>Hostinger Starter Package v${HOSTINGER_PACKAGE_VERSION} · Independent prototype · Not affiliated with Microsoft</p>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <h1>Structured Workflow Intelligence (SWI)</h1>
+          <p class="subtitle">Hostinger public_html v${HOSTINGER_PACKAGE_VERSION} · Independent prototype · Not affiliated with Microsoft</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html" aria-current="page">Portal</a>
+          <a href="./about.html">Architecture</a>
+          <a href="./privacy.html">Privacy &amp; Safety</a>
+        </nav>
+      </div>
     </header>
-    <main>
-      <section class="card">
+
+    <main class="container">
+      <section class="card card-boundary">
         <h2>Important Trust Boundary</h2>
         <p>
           <strong>This public website is NOT proof that a Windows device is securely bound, verified, or authorized.</strong>
-          Seeing a device in a browser or detection script only indicates <code>DETECTED_ONLY</code> status—not cryptographic verification or human authorization.
+          Seeing a device in a browser or detection script only indicates <code>DETECTED_ONLY</code> status—never cryptographic verification or human authorization.
         </p>
       </section>
 
       <div class="grid">
         <section class="card">
           <span class="badge badge-warn">DETECTION_ONLY</span>
-          <h2 style="margin-top:0.6rem;">Windows Device Verification</h2>
-          <p>Cryptographic device binding and human-authorized local repairs are disabled in this starter package.</p>
-          <p><a href="./api/device-check.php">Check honest binding boundary JSON</a></p>
+          <h3>Windows Device Verification</h3>
+          <p>Cryptographic device binding and human-authorized local repairs remain disabled in this starter package.</p>
+          <a class="link-btn" href="./api/device-check.php">View binding JSON</a>
         </section>
 
         <section class="card">
           <span class="badge badge-lock">DISABLED (HTTP 403)</span>
-          <h2 style="margin-top:0.6rem;">Child-Protection Records</h2>
-          <p>Child-protection intake and records are strictly disabled and must never be exposed on this public website.</p>
-          <p><a href="./api/child-protection.php">Verify disabled gate</a></p>
+          <h3>Child-Protection Records</h3>
+          <p>Child-protection intake and records are strictly prohibited on this public website and hard-locked to HTTP 403.</p>
+          <a class="link-btn" href="./api/child-protection.php">Verify 403 gate</a>
         </section>
 
         <section class="card">
           <span class="badge badge-lock">NOT_CONFIGURED (HTTP 503)</span>
-          <h2 style="margin-top:0.6rem;">Police Institutional Interface</h2>
-          <p>Police ingestion remains disabled until a lawful, authorized institutional interface is established.</p>
-          <p><a href="./api/police-ingest.php">Verify disabled gate</a></p>
+          <h3>Police Institutional Interface</h3>
+          <p>Police ingestion stays disabled until an actual, legally authorized institutional interface exists.</p>
+          <a class="link-btn" href="./api/police-ingest.php">Verify 503 gate</a>
         </section>
       </div>
 
       <section class="card">
-        <h2>Service Status &amp; Database Separation</h2>
+        <div class="row-between">
+          <div>
+            <h2>Live Hostinger Gate Self-Check</h2>
+            <p class="muted">Queries same-origin read-only endpoints only. No credentials or device data are sent.</p>
+          </div>
+          <button type="button" id="run-gate-check" class="btn-primary">Run Gate Self-Check</button>
+        </div>
+        <div id="gate-results" class="gate-list" aria-live="polite">
+          <p class="muted small">Click &ldquo;Run Gate Self-Check&rdquo; after uploading to Hostinger to confirm PHP routes respond as required.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Separate JOE &amp; ALITA Database Isolation</h2>
         <p>
-          JOE (Human Authority Assistant) and ALITA (Device Integrity Assistant) use separate MySQL databases configured outside <code>public_html/</code>.
-          No credentials are embedded in this page.
+          JOE (Human Authority Assistant) and ALITA (Device Integrity Assistant) use separate MySQL databases configured above <code>public_html/</code>.
+          No passwords, tokens, or private configuration files live inside this web directory.
         </p>
-        <p><a href="./api/status.php">View safe boolean-only status JSON</a></p>
+        <a class="link-btn" href="./api/status.php">View safe boolean-only status JSON</a>
       </section>
     </main>
-    <footer>
-      SWI Hostinger Starter Package v${HOSTINGER_PACKAGE_VERSION}. Independent free prototype. Windows remains the operating-system authority.
+
+    <footer class="site-footer">
+      <div class="container">
+        SWI Hostinger Starter Package v${HOSTINGER_PACKAGE_VERSION} · Independent free prototype · Windows remains the operating-system authority.
+      </div>
     </footer>
   </body>
 </html>
+`;
+
+const PUBLIC_STYLES_CSS = `:root {
+  color-scheme: light;
+  --brand: #0f4c81;
+  --brand-dark: #0c3d68;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e2e8f0;
+  --text: #0f172a;
+  --muted: #475569;
+  --warn-bg: #fffbeb;
+  --warn-border: #fcd34d;
+  --warn-text: #78350f;
+  --lock-bg: #fef2f2;
+  --lock-border: #fca5a5;
+  --lock-text: #7f1d1d;
+  --ok-bg: #ecfdf5;
+  --ok-border: #6ee7b7;
+  --ok-text: #065f46;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+.site-header {
+  background: var(--brand);
+  color: #fff;
+  padding: 1.25rem 0;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.site-header h1 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  font-size: 0.82rem;
+  color: #dbeafe;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.site-nav a {
+  color: #e0f2fe;
+  text-decoration: none;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+}
+
+.site-nav a[aria-current="page"],
+.site-nav a:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+}
+
+main.container {
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.card-boundary {
+  border-left: 4px solid var(--warn-border);
+}
+
+.grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-bottom: 1rem;
+}
+
+.grid .card { margin-bottom: 0; }
+
+h2 { margin: 0 0 0.5rem; font-size: 1.02rem; }
+h3 { margin: 0.6rem 0 0.35rem; font-size: 0.96rem; }
+p { margin: 0.35rem 0; font-size: 0.9rem; color: var(--muted); }
+ul { margin: 0.5rem 0; padding-left: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+li { margin: 0.25rem 0; }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem;
+  background: #f1f5f9;
+  padding: 0.1rem 0.3rem;
+  border-radius: 4px;
+}
+
+.muted { color: #64748b; }
+.small { font-size: 0.82rem; }
+
+.badge {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  border: 1px solid #cbd5e1;
+  background: #f1f5f9;
+  color: #334155;
+}
+
+.badge-warn { border-color: var(--warn-border); background: var(--warn-bg); color: var(--warn-text); }
+.badge-lock { border-color: var(--lock-border); background: var(--lock-bg); color: var(--lock-text); }
+.badge-ok { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+
+.link-btn {
+  display: inline-block;
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--brand);
+  text-decoration: none;
+}
+
+.link-btn:hover { text-decoration: underline; }
+
+.row-between {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary:hover { background: var(--brand-dark); }
+.btn-primary:disabled { opacity: 0.6; cursor: wait; }
+
+.gate-list {
+  margin-top: 0.85rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.gate-item {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.6rem 0.75rem;
+  font-size: 0.82rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.gate-item.pass { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok-text); }
+.gate-item.fail { border-color: var(--lock-border); background: var(--lock-bg); color: var(--lock-text); }
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 1.25rem 0 2rem;
+  font-size: 0.78rem;
+  color: #64748b;
+}
+`;
+
+const PUBLIC_APP_JS = `(() => {
+  'use strict';
+
+  const btn = document.getElementById('run-gate-check');
+  const resultsEl = document.getElementById('gate-results');
+  if (!btn || !resultsEl) return;
+
+  const checks = [
+    {
+      label: 'Status endpoint (/api/status.php)',
+      url: './api/status.php',
+      verify: (status, body) =>
+        status === 200 &&
+        body &&
+        body.device_binding &&
+        body.device_binding.website_is_device_binding_proof === false,
+      expectText: 'HTTP 200 & website_is_device_binding_proof=false',
+    },
+    {
+      label: 'Device check (/api/device-check.php)',
+      url: './api/device-check.php',
+      verify: (status, body) =>
+        status === 200 &&
+        body &&
+        body.detection_state === 'DETECTED_ONLY' &&
+        body.cryptographically_verified === false,
+      expectText: 'HTTP 200 & DETECTED_ONLY / unverified',
+    },
+    {
+      label: 'Child protection gate (/api/child-protection.php)',
+      url: './api/child-protection.php',
+      verify: (status, body) => status === 403 && body && body.status === 'DISABLED',
+      expectText: 'HTTP 403 DISABLED',
+    },
+    {
+      label: 'Police ingest gate (/api/police-ingest.php)',
+      url: './api/police-ingest.php',
+      verify: (status, body) => status === 503 && body && body.status === 'DISABLED_NOT_CONFIGURED',
+      expectText: 'HTTP 503 DISABLED_NOT_CONFIGURED',
+    },
+  ];
+
+  function renderRow(label, ok, detail) {
+    const row = document.createElement('div');
+    row.className = 'gate-item ' + (ok ? 'pass' : 'fail');
+
+    const name = document.createElement('strong');
+    name.textContent = label;
+
+    const status = document.createElement('span');
+    status.textContent = detail;
+
+    row.appendChild(name);
+    row.appendChild(status);
+    resultsEl.appendChild(row);
+  }
+
+  btn.addEventListener('click', async () => {
+    btn.disabled = true;
+    resultsEl.textContent = '';
+
+    for (const check of checks) {
+      try {
+        const res = await fetch(check.url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+        let body = null;
+        try {
+          body = await res.json();
+        } catch {
+          body = null;
+        }
+        const ok = Boolean(check.verify(res.status, body));
+        renderRow(check.label, ok, ok ? 'PASS (' + check.expectText + ')' : 'CHECK (HTTP ' + res.status + ')');
+      } catch {
+        renderRow(check.label, false, 'UNREACHABLE (requires PHP-enabled Hostinger server)');
+      }
+    }
+
+    btn.disabled = false;
+  });
+})();
+`;
+
+const PUBLIC_ABOUT_HTML = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Architecture — SWI Governance Portal</title>
+    <meta name="description" content="SWI layered governance architecture keeping Microsoft Windows as the operating-system authority." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <h1>SWI Architecture &amp; Authority Boundaries</h1>
+          <p class="subtitle">Windows remains the operating-system authority</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html">Portal</a>
+          <a href="./about.html" aria-current="page">Architecture</a>
+          <a href="./privacy.html">Privacy &amp; Safety</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>Layered Separation</h2>
+        <ul>
+          <li><strong>Public Web Portal (<code>public_html/</code>):</strong> Transparent status &amp; boundary notice only. Zero credentials, zero device repair execution, zero private records.</li>
+          <li><strong>JOE (Human Authority Assistant):</strong> Dedicated MySQL database above webroot. Explains policy and risks; cannot authorize or execute changes autonomously.</li>
+          <li><strong>ALITA (Device Integrity Assistant):</strong> Separate MySQL database above webroot. Tracks detections separately from cryptographic binding and verifies integrity hashes.</li>
+          <li><strong>Microsoft Windows:</strong> Remains the operating-system authority. SWI never patches, replaces, or takes control of the Windows NT kernel.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>Detected vs. Cryptographically Bound</h2>
+        <p>
+          Any device visiting this site or running the optional read-only PowerShell snapshot script is strictly classified as <code>DETECTED_ONLY</code>.
+          Automated repairs stay disabled until cryptographic device binding, replay protection, and explicit human authorization are implemented and tested.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">Independent free prototype · Not affiliated with or approved by Microsoft.</div>
+    </footer>
+  </body>
+</html>
+`;
+
+const PUBLIC_PRIVACY_HTML = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy &amp; Safety — SWI Governance Portal</title>
+    <meta name="description" content="Data minimization, disabled child-protection public intake, and disabled police ingestion notice." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <h1>Privacy, Data Minimization &amp; Safety</h1>
+          <p class="subtitle">Public portal boundaries</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html">Portal</a>
+          <a href="./about.html">Architecture</a>
+          <a href="./privacy.html" aria-current="page">Privacy &amp; Safety</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>No Child-Protection Records on Public Web</h2>
+        <p>
+          This portal never collects, stores, displays, or transmits child-protection cases, minor personal data, or safeguarding reports.
+          The endpoint <code>/api/child-protection.php</code> unconditionally returns HTTP <code>403 DISABLED</code>.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>No Direct Police Ingestion</h2>
+        <p>
+          No police integration is active or simulated. <code>/api/police-ingest.php</code> unconditionally returns HTTP <code>503 DISABLED_NOT_CONFIGURED</code>
+          until an authorized institutional interface and legal framework are formally established.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Emergency Notice</h2>
+        <p>
+          If a child or person is in immediate danger, contact local emergency services directly (e.g., Botswana emergency police line <strong>999</strong>) rather than any website prototype.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">No tracking cookies, analytics, or third-party ad scripts are loaded by this public portal.</div>
+    </footer>
+  </body>
+</html>
+`;
+
+const PUBLIC_404_HTML = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Page Not Found — SWI Governance Portal</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container">
+        <h1>404 — Page Not Found</h1>
+        <p class="subtitle">SWI Governance Portal</p>
+      </div>
+    </header>
+    <main class="container">
+      <section class="card">
+        <p>The requested path does not exist or is restricted by server policy.</p>
+        <a class="link-btn" href="./index.html">Return to Portal Home</a>
+      </section>
+    </main>
+  </body>
+</html>
+`;
+
+const PUBLIC_ROBOTS_TXT = `User-agent: *
+Disallow: /api/
 `;
 
 const PUBLIC_API_STATUS_PHP = `<?php
@@ -926,8 +1332,14 @@ git push origin HEAD
 export function getHostingerStarterFiles(): HostingerStarterFile[] {
   return [
     { path: 'README.md', group: 'root', description: 'Package overview, directory tree, and non-claims', content: ROOT_README },
-    { path: 'public_html/.htaccess', group: 'public_html', description: 'Apache security headers, CSP, dotfile & script blocking', content: PUBLIC_HTACCESS },
-    { path: 'public_html/index.html', group: 'public_html', description: 'Public website entry point with explicit trust boundaries', content: PUBLIC_INDEX_HTML },
+    { path: 'public_html/.htaccess', group: 'public_html', description: 'Apache security headers, strict CSP, ErrorDocument 404 & dotfile blocking', content: PUBLIC_HTACCESS },
+    { path: 'public_html/index.html', group: 'public_html', description: 'Public website entry point with live gate self-check UI', content: PUBLIC_INDEX_HTML },
+    { path: 'public_html/about.html', group: 'public_html', description: 'Layered SWI architecture & Windows authority boundary page', content: PUBLIC_ABOUT_HTML },
+    { path: 'public_html/privacy.html', group: 'public_html', description: 'Privacy, disabled child-protection & police notice, emergency line', content: PUBLIC_PRIVACY_HTML },
+    { path: 'public_html/404.html', group: 'public_html', description: 'Custom 404 error page styled with styles.css', content: PUBLIC_404_HTML },
+    { path: 'public_html/styles.css', group: 'public_html', description: 'Standalone stylesheet (strict CSP, zero inline style requirement)', content: PUBLIC_STYLES_CSS },
+    { path: 'public_html/app.js', group: 'public_html', description: 'Same-origin progressive gate self-check using safe textContent DOM APIs', content: PUBLIC_APP_JS },
+    { path: 'public_html/robots.txt', group: 'public_html', description: 'Disallows crawler indexing of /api/ endpoints', content: PUBLIC_ROBOTS_TXT },
     { path: 'public_html/api/status.php', group: 'public_html', description: 'Safe boolean-only status endpoint reading private config outside webroot', content: PUBLIC_API_STATUS_PHP },
     { path: 'public_html/api/device-check.php', group: 'public_html', description: 'Honest DETECTED_ONLY vs cryptographic binding endpoint', content: PUBLIC_API_DEVICE_CHECK_PHP },
     { path: 'public_html/api/child-protection.php', group: 'public_html', description: 'Hard fail-closed HTTP 403 DISABLED gate', content: PUBLIC_API_CHILD_PROTECTION_PHP },
@@ -1012,6 +1424,19 @@ export function verifyHostingerStarterInvariants(): HostingerStarterInvariantRes
         (byPath.get('docs/GITHUB-WORKFLOW.md') ?? '').includes('unapproved_git_push: REFUSE'),
       detail: '.gitignore blocks private/config.env; gh workflow forbids unapproved pushes.',
     },
+    {
+      id: 'public_html_complete',
+      label: 'Hostinger public_html CSP-safe & complete',
+      passed:
+        Boolean(byPath.get('public_html/styles.css')) &&
+        Boolean(byPath.get('public_html/app.js')) &&
+        Boolean(byPath.get('public_html/about.html')) &&
+        Boolean(byPath.get('public_html/privacy.html')) &&
+        Boolean(byPath.get('public_html/404.html')) &&
+        Boolean(byPath.get('public_html/robots.txt')) &&
+        !(byPath.get('public_html/app.js') ?? '').includes('innerHTML'),
+      detail: 'Includes pages, stylesheet, safe textContent gate self-check, robots.txt, and strict CSP.',
+    },
   ];
 
   return { valid: checks.every((c) => c.passed), checks };
@@ -1074,3 +1499,35 @@ export async function buildVerifiedHostingerStarterZip(): Promise<BuiltHostinger
     manifestEntries,
   };
 }
+
+export async function buildPublicHtmlOnlyZip(): Promise<BuiltHostingerPackage> {
+  const publicFiles = getHostingerStarterFiles().filter((f) => f.group === 'public_html');
+  const encoder = new TextEncoder();
+  const manifestEntries: Array<{ path: string; bytes: number; sha256: string }> = [];
+  const zipEntries: ZipFileEntry[] = [];
+
+  for (const file of publicFiles) {
+    const relPath = file.path.replace(/^public_html\//, '');
+    const hash = await sha256Hex(file.content);
+    const bytes = encoder.encode(file.content).byteLength;
+    manifestEntries.push({ path: file.path, bytes, sha256: hash });
+    // Uploadable directly by extracting inside Hostinger's public_html/ folder
+    zipEntries.push({ filename: relPath, content: file.content });
+  }
+
+  const sha256SumsContent =
+    manifestEntries.map((e) => `${e.sha256}  ${e.path.replace(/^public_html\//, '')}`).join('\n') + '\n';
+  const packageDigestSha256 = await sha256Hex(sha256SumsContent);
+  const totalBytes = zipEntries.reduce((sum, e) => sum + encoder.encode(e.content).byteLength, 0);
+  const zipBlob = buildZipBlob(zipEntries);
+
+  return {
+    zipBlob,
+    filename: HOSTINGER_PUBLIC_HTML_FILENAME,
+    fileCount: zipEntries.length,
+    totalBytes,
+    packageDigestSha256,
+    manifestEntries,
+  };
+}
+

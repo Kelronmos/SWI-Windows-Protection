@@ -238,6 +238,7 @@ export type NavSectionId =
   | 'shared_intel'
   | 'domains'
   | 'agent'
+  | 'windows_workspace'
   | 'drive_archives'
   | 'assistants_integrations'
   | 's9_evidence'

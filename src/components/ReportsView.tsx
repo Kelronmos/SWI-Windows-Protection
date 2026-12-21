@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookmarkPlus, ChevronDown, ChevronRight, Download, Play, Printer, Trash2 } from 'lucide-react';
+import { BookmarkPlus, ChevronDown, ChevronRight, Download, Play, Printer, Trash2, X } from 'lucide-react';
 import { DIAGNOSTIC_MODULES } from '@/src/data/diagnostics';
 import { POLICY_REGISTRY, SBOM_INVENTORY } from '@/src/data/policies';
 import { StatusLabel } from '@/src/components/StatusLabel';
@@ -9,6 +9,7 @@ import type {
   EvidenceEntry,
   ExportFormat,
   ExportPreset,
+  NotificationItem,
   RepairExecutionRecord,
   SecurityFinding,
   TestCaseResult,
@@ -31,6 +32,8 @@ interface ReportsViewProps {
   onMarkPresetUsed: (id: string) => void;
   onReviewRepair: (finding: SecurityFinding) => void;
   onLogExport: (format: string, redacted: boolean) => Promise<void>;
+  selectedNotice?: NotificationItem | null;
+  onDismissNotice?: () => void;
 }
 
 export function ReportsView({
@@ -49,6 +52,8 @@ export function ReportsView({
   onMarkPresetUsed,
   onReviewRepair,
   onLogExport,
+  selectedNotice,
+  onDismissNotice,
 }: ReportsViewProps) {
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [reportTab, setReportTab] = useState<'summary' | 'history' | 'package'>(
@@ -217,6 +222,44 @@ ${selectedFindings.map((f) => `<tr><td>${f.id}</td><td>${f.title}</td><td>${f.cl
 
   return (
     <div className="space-y-6 print-full">
+      {selectedNotice && (
+        <section
+          aria-label="Selected Notice Report"
+          className={`rounded-lg border p-4 text-xs ${
+            selectedNotice.severity === 'ERROR'
+              ? 'border-red-300 bg-red-50/80 text-red-950 dark:border-red-900/60 dark:bg-red-950/35 dark:text-red-200'
+              : selectedNotice.severity === 'WARNING'
+              ? 'border-amber-300 bg-amber-50/80 text-amber-950 dark:border-amber-900/60 dark:bg-amber-950/35 dark:text-amber-200'
+              : 'border-sky-300 bg-sky-50/80 text-sky-950 dark:border-sky-900/60 dark:bg-sky-950/35 dark:text-sky-200'
+          }`}
+        >
+          <div className="flex items-start justify-between gap-3">
+            <div className="space-y-1">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded border border-current/25 bg-white/70 px-1.5 py-0.5 font-mono text-[10px] font-bold dark:bg-slate-900/50">
+                  NOTICE REPORT · {selectedNotice.severity}
+                </span>
+                <span className="font-mono text-[10px] opacity-80">
+                  {new Date(selectedNotice.timestamp).toLocaleString()}
+                </span>
+              </div>
+              <h2 className="text-sm font-bold">{selectedNotice.title}</h2>
+              <p className="leading-relaxed opacity-90">{selectedNotice.message}</p>
+            </div>
+            {onDismissNotice && (
+              <button
+                type="button"
+                onClick={onDismissNotice}
+                aria-label="Dismiss notice report"
+                className="rounded p-1 opacity-70 hover:bg-black/5 hover:opacity-100"
+              >
+                <X className="h-4 w-4" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </section>
+      )}
+
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <h1 className="text-xl font-bold text-slate-900 dark:text-slate-100">

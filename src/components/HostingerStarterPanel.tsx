@@ -14,10 +14,12 @@ import {
   XCircle,
 } from 'lucide-react';
 import {
+  buildPublicHtmlOnlyZip,
   buildVerifiedHostingerStarterZip,
   getHostingerStarterFiles,
   HOSTINGER_PACKAGE_FILENAME,
   HOSTINGER_PACKAGE_VERSION,
+  HOSTINGER_PUBLIC_HTML_FILENAME,
   verifyHostingerStarterInvariants,
   type HostingerStarterFile,
 } from '@/src/data/hostingerStarterBundle';
@@ -86,7 +88,7 @@ export function HostingerStarterPanel() {
     setBuildError(null);
   };
 
-  const handleBuildAndDownload = async () => {
+  const handleBuildAndDownload = async (mode: 'full' | 'public_html') => {
     setBuilding(true);
     setBuildError(null);
     try {
@@ -96,7 +98,10 @@ export function HostingerStarterPanel() {
         setBuildError('Package invariant verification failed. Refusing to generate ZIP.');
         return;
       }
-      const pkg = await buildVerifiedHostingerStarterZip();
+      const pkg =
+        mode === 'public_html'
+          ? await buildPublicHtmlOnlyZip()
+          : await buildVerifiedHostingerStarterZip();
       setBuildSummary({
         filename: pkg.filename,
         fileCount: pkg.fileCount,
@@ -105,7 +110,7 @@ export function HostingerStarterPanel() {
       });
       triggerBlobDownload(pkg.zipBlob, pkg.filename);
     } catch {
-      setBuildError('Failed to build or hash the Hostinger starter ZIP package in this browser.');
+      setBuildError('Failed to build or hash the Hostinger ZIP package in this browser.');
     } finally {
       setBuilding(false);
     }
@@ -139,12 +144,22 @@ export function HostingerStarterPanel() {
           </button>
           <button
             type="button"
-            onClick={() => void handleBuildAndDownload()}
+            onClick={() => void handleBuildAndDownload('public_html')}
             disabled={building}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F4C81] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0c3d68] disabled:opacity-60"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[#0F4C81] bg-white px-3 py-1.5 text-xs font-semibold text-[#0F4C81] hover:bg-sky-50 disabled:opacity-60 dark:border-sky-500 dark:bg-slate-900 dark:text-sky-300 dark:hover:bg-slate-800"
           >
             <Download className="h-3.5 w-3.5" aria-hidden="true" />
-            {building ? 'Hashing & Packing ZIP...' : `Build & Download ${HOSTINGER_PACKAGE_FILENAME}`}
+            {building ? 'Packing...' : `Download public_html ZIP`}
+          </button>
+          <button
+            type="button"
+            onClick={() => void handleBuildAndDownload('full')}
+            disabled={building}
+            className="inline-flex items-center gap-1.5 rounded-md bg-[#0F4C81] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#0c3d68] disabled:opacity-60"
+            title={`Full package: ${HOSTINGER_PACKAGE_FILENAME} (public_html only: ${HOSTINGER_PUBLIC_HTML_FILENAME})`}
+          >
+            <Download className="h-3.5 w-3.5" aria-hidden="true" />
+            {building ? 'Hashing & Packing ZIP...' : `Full Starter ZIP`}
           </button>
         </div>
       </div>

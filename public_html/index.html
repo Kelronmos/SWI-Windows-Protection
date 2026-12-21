@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SWI Governance Portal — Public Entry Point</title>
+    <meta name="description" content="Independent SWI public entry point. Device detection is not cryptographic device binding. Child protection and police ingestion are disabled." />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <h1>Structured Workflow Intelligence (SWI)</h1>
+          <p class="subtitle">Hostinger public_html v1.0.0 · Independent prototype · Not affiliated with Microsoft</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html" aria-current="page">Portal</a>
+          <a href="./about.html">Architecture</a>
+          <a href="./privacy.html">Privacy &amp; Safety</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card card-boundary">
+        <h2>Important Trust Boundary</h2>
+        <p>
+          <strong>This public website is NOT proof that a Windows device is securely bound, verified, or authorized.</strong>
+          Seeing a device in a browser or detection script only indicates <code>DETECTED_ONLY</code> status—never cryptographic verification or human authorization.
+        </p>
+      </section>
+
+      <div class="grid">
+        <section class="card">
+          <span class="badge badge-warn">DETECTION_ONLY</span>
+          <h3>Windows Device Verification</h3>
+          <p>Cryptographic device binding and human-authorized local repairs remain disabled in this starter package.</p>
+          <a class="link-btn" href="./api/device-check.php">View binding JSON</a>
+        </section>
+
+        <section class="card">
+          <span class="badge badge-lock">DISABLED (HTTP 403)</span>
+          <h3>Child-Protection Records</h3>
+          <p>Child-protection intake and records are strictly prohibited on this public website and hard-locked to HTTP 403.</p>
+          <a class="link-btn" href="./api/child-protection.php">Verify 403 gate</a>
+        </section>
+
+        <section class="card">
+          <span class="badge badge-lock">NOT_CONFIGURED (HTTP 503)</span>
+          <h3>Police Institutional Interface</h3>
+          <p>Police ingestion stays disabled until an actual, legally authorized institutional interface exists.</p>
+          <a class="link-btn" href="./api/police-ingest.php">Verify 503 gate</a>
+        </section>
+      </div>
+
+      <section class="card">
+        <div class="row-between">
+          <div>
+            <h2>Live Hostinger Gate Self-Check</h2>
+            <p class="muted">Queries same-origin read-only endpoints only. No credentials or device data are sent.</p>
+          </div>
+          <button type="button" id="run-gate-check" class="btn-primary">Run Gate Self-Check</button>
+        </div>
+        <div id="gate-results" class="gate-list" aria-live="polite">
+          <p class="muted small">Click &ldquo;Run Gate Self-Check&rdquo; after uploading to Hostinger to confirm PHP routes respond as required.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Separate JOE &amp; ALITA Database Isolation</h2>
+        <p>
+          JOE (Human Authority Assistant) and ALITA (Device Integrity Assistant) use separate MySQL databases configured above <code>public_html/</code>.
+          No passwords, tokens, or private configuration files live inside this web directory.
+        </p>
+        <a class="link-btn" href="./api/status.php">View safe boolean-only status JSON</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        SWI Hostinger Starter Package v1.0.0 · Independent free prototype · Windows remains the operating-system authority.
+      </div>
+    </footer>
+  </body>
+</html>

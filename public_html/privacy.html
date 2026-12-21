@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy &amp; Safety — SWI Governance Portal</title>
+    <meta name="description" content="Data minimization, disabled child-protection public intake, and disabled police ingestion notice." />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div>
+          <h1>Privacy, Data Minimization &amp; Safety</h1>
+          <p class="subtitle">Public portal boundaries</p>
+        </div>
+        <nav class="site-nav" aria-label="Primary navigation">
+          <a href="./index.html">Portal</a>
+          <a href="./about.html">Architecture</a>
+          <a href="./privacy.html" aria-current="page">Privacy &amp; Safety</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="card">
+        <h2>No Child-Protection Records on Public Web</h2>
+        <p>
+          This portal never collects, stores, displays, or transmits child-protection cases, minor personal data, or safeguarding reports.
+          The endpoint <code>/api/child-protection.php</code> unconditionally returns HTTP <code>403 DISABLED</code>.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>No Direct Police Ingestion</h2>
+        <p>
+          No police integration is active or simulated. <code>/api/police-ingest.php</code> unconditionally returns HTTP <code>503 DISABLED_NOT_CONFIGURED</code>
+          until an authorized institutional interface and legal framework are formally established.
+        </p>
+      </section>
+
+      <section class="card">
+        <h2>Emergency Notice</h2>
+        <p>
+          If a child or person is in immediate danger, contact local emergency services directly (e.g., Botswana emergency police line <strong>999</strong>) rather than any website prototype.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">No tracking cookies, analytics, or third-party ad scripts are loaded by this public portal.</div>
+    </footer>
+  </body>
+</html>
