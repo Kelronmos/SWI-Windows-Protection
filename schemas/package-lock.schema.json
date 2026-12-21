@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SWI Package Lock Manifest",
+  "type": "object",
+  "required": [
+    "package",
+    "version",
+    "kernel",
+    "microkernel",
+    "windows_integration",
+    "governance",
+    "execution",
+    "integrity",
+    "release"
+  ],
+  "properties": {
+    "windows_integration": {
+      "type": "object",
+      "properties": {
+        "modify_windows_kernel": {
+          "const": false
+        },
+        "unsigned_driver_loading": {
+          "const": false
+        },
+        "bypass_security_controls": {
+          "const": false
+        }
+      }
+    }
+  }
+}

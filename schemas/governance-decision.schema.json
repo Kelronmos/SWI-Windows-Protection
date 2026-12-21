@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SWI Kernel Governance Decision",
+  "type": "object",
+  "required": [
+    "decisionId",
+    "requestDigest",
+    "executePermitted",
+    "finalState",
+    "gates",
+    "decidedAt"
+  ],
+  "properties": {
+    "finalState": {
+      "enum": [
+        "PASS",
+        "PENDING",
+        "UNKNOWN",
+        "FAIL",
+        "HOLD",
+        "REFUSE",
+        "PERMIT"
+      ]
+    }
+  }
+}

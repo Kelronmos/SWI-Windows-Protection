@@ -1,0 +1,54 @@
+{
+  "package": "SWI-WINDOWS-INTEGRITY-RECOVERY",
+  "version": "0.1.0",
+  "release_channel": "PROTOTYPE",
+  "target": "WINDOWS_11",
+  "architecture": "LOCAL_FIRST",
+  "network_dependency": false,
+  "data_residency": "LOCAL_DEVICE",
+  "kernel": {
+    "name": "SWI_KERNEL",
+    "version": "0.1.0",
+    "execution_authority": "GOVERNANCE_ONLY"
+  },
+  "microkernel": {
+    "name": "SWI_MICROKERNEL",
+    "version": "0.1.0",
+    "trusted_core": true,
+    "privilege_escalation": false,
+    "untrusted_modules_isolated": true
+  },
+  "windows_integration": {
+    "modify_windows_kernel": false,
+    "unsigned_driver_loading": false,
+    "bypass_security_controls": false,
+    "documented_interfaces_only": true
+  },
+  "governance": {
+    "flow_bind": true,
+    "runtime_match": true,
+    "human_authority_bound": true,
+    "authorization_valid": true,
+    "evidence_sufficient": true,
+    "replay_valid": true
+  },
+  "execution": {
+    "automatic_repair": false,
+    "human_confirmation_required": true,
+    "rollback_required_where_supported": true,
+    "unmapped_operations": "REFUSE"
+  },
+  "integrity": {
+    "manifest_signature_required": true,
+    "sha256_inventory_required": true,
+    "dependency_lock_required": true,
+    "tamper_detection_required": true
+  },
+  "release": {
+    "tested": false,
+    "proven": false,
+    "sealed": false,
+    "production_authorized": false,
+    "microsoft_endorsed": false
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SWI Operation Request Tuple R=(D,W,A,S,E,P,H,N,T,Q)",
+  "type": "object",
+  "required": [
+    "D_deviceId",
+    "W_workflowId",
+    "A_actionId",
+    "S_scope",
+    "E_evidenceIds",
+    "P_policyId",
+    "N_nonce",
+    "T_expiresAtMs",
+    "Q_recoverable"
+  ]
+}

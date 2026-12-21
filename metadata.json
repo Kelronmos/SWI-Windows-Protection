@@ -1,0 +1,6 @@
+{
+  "name": "SWI Windows Protection & Recovery",
+  "description": "Independent, free-to-use Windows 11 security, integrity, diagnosis, governance, and recovery prototype governed by Structured Workflow Intelligence (SWI). Offline deterministic prototype — no official Microsoft endorsement claimed.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SWI Tamper-Evident Evidence Record",
+  "type": "object",
+  "required": [
+    "id",
+    "sequence",
+    "timestamp",
+    "eventType",
+    "module",
+    "origin",
+    "prevHash",
+    "entryHash"
+  ]
+}

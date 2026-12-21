@@ -1,0 +1,22 @@
+{
+  "package": "SWI-WINDOWS-INTEGRITY-RECOVERY",
+  "version": "0.1.0",
+  "channel": "PROTOTYPE",
+  "updated_at": "2026-12-21T20:10:00+02:00",
+  "statuses": {
+    "BUILD_COMPLETE": true,
+    "TESTS_PASS": false,
+    "SECURITY_REVIEW_COMPLETE": false,
+    "POLICY_MAPPING_REVIEW_COMPLETE": false,
+    "INDEPENDENTLY_VALIDATED": false,
+    "RELEASE_APPROVED": false,
+    "MICROSOFT_REVIEWED": false,
+    "COMMERCIAL_AUTHORIZED": false
+  },
+  "non_claims": [
+    "Does NOT modify, replace, or patch the Microsoft Windows NT kernel.",
+    "NOT an official Microsoft product, endorsement, or partnership.",
+    "NOT production-authorized or externally security-audited.",
+    "Web preview uses simulated read-only discovery snapshots."
+  ]
+}
